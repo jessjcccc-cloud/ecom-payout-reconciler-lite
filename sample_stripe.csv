@@ -1,0 +1,5 @@
+id,Created (UTC),Type,Amount,Fee,Net,Currency,Payout_ID,Description
+txn_1001,2026-01-05,charge,149.00,4.62,144.38,USD,po_jan_01,Annual Plan
+txn_1002,2026-01-08,charge,79.00,2.59,76.41,USD,po_jan_01,Starter Pack
+txn_1003,2026-01-12,refund,-79.00,0.00,-79.00,USD,po_jan_01,Starter Pack Refund
+txn_1004,2026-02-04,charge,299.00,8.97,290.03,USD,po_feb_01,Agency Bundle

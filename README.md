@@ -28,3 +28,19 @@ python3 payout_reconciler_lite.py --csv sample_stripe.csv --bank sample_bank.csv
 
 Get the **Full Pro Suite** (one-time payment, lifetime offline use, instant ZIP download, no KYC):
 **[https://jess-dev-tools.myshoppex.io](https://jess-dev-tools.myshoppex.io)**
+
+## Need Faster Entry or Full-Store Coverage?
+
+| Tier | What You Get | Price (One-Time) | Link |
+| --- | --- | --- | --- |
+| **Shopify & Stripe Fee Quick Calculator** | Pure Python stdlib net-profit & fee discrepancy auditor | $9 | [Get on Shoppex](https://jess-dev-tools.myshoppex.io/product/shopify-stripe-fee-quick-calculator-csv-auditor-v1-0-offline) |
+| **E-Com Payout & Net-Profit Pro Suite** | Shopify, Stripe, Etsy, PayPal & Gumroad auto-detection + FX + 7-sheet Excel | $21 | [Get on Shoppex](https://jess-dev-tools.myshoppex.io/product/e-commerce-payout-fee-net-profit-reconciliation-suite-v1-0) |
+| **n8n 2-in-1 Finance & E-Com Ops Bundle** | 5 self-hosted n8n production workflow templates (Value $78, Save 37%) | $49 | [Get on Shoppex](https://jess-dev-tools.myshoppex.io/product/n8n-2-in-1-complete-finance-e-commerce-ops-bundle-v1-0-5-production-templates-49-value-78-save-37) |
+| **All-Access Complete Mega Bundle v2.0** | Every offline suite + n8n + AI Coding + Shorts + 1099-DA/DAC8 (Value $397, Save 68%) | $129 | [Get on Shoppex](https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68) |
+
+
+
+
+
+
+

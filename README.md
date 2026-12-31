@@ -14,6 +14,10 @@ cd ecom-payout-reconciler-lite
 python3 payout_reconciler_lite.py --csv sample_stripe.csv --bank sample_bank.csv
 ```
 
+## Stripe payout rows
+
+Rows whose `Type` is `payout`, `payout_cancel`, or `payout_failure` are excluded from sales, refunds, fees, net revenue, and payout totals. These rows record transfers between Stripe and your bank. Include the underlying charges, refunds, and disputes, with their `Payout_ID`, to reconcile each payout against the bank deposits file.
+
 ## Lite vs. Full Pro Suite ($21 One-Time)
 
 | Feature | Free Lite (This Repo) | Full Pro Suite ($21) |

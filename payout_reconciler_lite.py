@@ -41,6 +41,11 @@ def run_lite(csv_path: Path, bank_path: Path | None = None) -> dict:
             if not any(row.values()):
                 continue
             ty = (row.get("type") or "charge").lower()
+            # Transfer rows move money between the processor and the bank.
+            # They are neither sales nor refunds; the related transactions
+            # already describe the payout and must not be counted twice.
+            if ty in ("payout", "payout_cancel", "payout_failure"):
+                continue
             amt = parse_dec(row.get("amount") or row.get("gross"))
             fee = abs(parse_dec(row.get("fee")))
             n = parse_dec(row.get("net")) if row.get("net") else (amt - fee)

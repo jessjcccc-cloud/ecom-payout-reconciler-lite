@@ -16,7 +16,20 @@ python3 payout_reconciler_lite.py --csv sample_stripe.csv --bank sample_bank.csv
 
 ## Stripe payout rows
 
-Rows whose `Type` is `payout`, `payout_cancel`, or `payout_failure` are excluded from sales, refunds, fees, net revenue, and payout totals. These rows record transfers between Stripe and your bank. Include the underlying charges, refunds, and disputes, with their `Payout_ID`, to reconcile each payout against the bank deposits file.
+Rows whose `Type` or `reporting_category` is `payout`, `payout_cancel`, `payout_failure` or `payout_reversal` are excluded from sales, refunds, fees, net revenue, and payout totals. These rows record transfers between Stripe and your bank. Include the underlying charges, refunds, and disputes, with their `Payout_ID`, to reconcile each payout against the bank deposits file.
+
+## How rows are classified
+
+- **Stripe itemized payout reconciliation exports** are supported: `gross`, `reporting_category`, `balance_transaction_id` and `automatic_payout_id` are read as well as `Amount`, `Type` and `Payout_ID`.
+- When a `reporting_category` column is present it decides the category, because Stripe records disputes, won disputes and failed refunds as `Type` = `adjustment`.
+- **Refunds and disputes**: `refund`, `payment_refund`, `payment_failure_refund`, `payment_reversal`, `dispute` and chargebacks. A row with no type and a negative amount is counted as a refund.
+- **Reversals**: `dispute_reversal` and `refund_failure` return money, so they reduce Refunds/Disputes instead of adding sales. A negative fee on these rows is a returned fee and reduces Total Fees.
+- **Stripe fees billed separately** (`stripe_fee`, `stripe_fx_fee`, `tax_fee`) are added to Total Fees, not to refunds.
+- **Other balance movements** (`topup`, `transfer`, reserves, and similar) are not sales or refunds. Their net is still included in Net Revenue and in the payout total, and is listed separately as Other movements.
+- **Partial refunds** are counted at the refunded amount.
+- Files may be UTF-8 (with or without BOM), UTF-16 or Windows-1252, and comma, semicolon or tab separated. Thousands separators, decimal commas and `(negative)` amounts are understood.
+- If the file mixes currencies, the totals add them together; the tool prints a warning and a per-currency breakdown. There is no FX conversion.
+- Several bank rows with the same `reference` are added together before matching.
 
 ## Lite vs. Full Pro Suite ($21 One-Time)
 

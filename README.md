@@ -61,3 +61,5 @@ Get the **Full Pro Suite** (one-time payment, lifetime offline use, instant ZIP 
 
 
 
+
+> Selling live on Whatnot too? The free [Whatnot Fee & Live Break Profit Calculator](https://jessjcccc-cloud.github.io/whatnot-fee-calculator/) estimates 2026 tiered commission, processing fees and per-spot break-even in your browser.
